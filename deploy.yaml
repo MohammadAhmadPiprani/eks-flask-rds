@@ -1,0 +1,40 @@
+
+apiVersion: apps/v1
+
+kind: Deployment
+
+metadata:
+
+  name: alnafi-app
+
+spec:
+
+  replicas: 2
+
+  selector:
+
+    matchLabels:
+
+      app: alnafi-app
+
+  template:
+
+    metadata:
+
+      labels:
+
+        app: alnafi-app
+
+    spec:
+
+      containers:
+
+      - name: alnafi-cont
+
+        image: muhammadahmed02/alnafi-project
+
+        imagePullPolicy: IfNotPresent
+
+        ports:
+
+        - containerPort: 5000
